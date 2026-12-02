@@ -1,0 +1,39 @@
+
+# Laravel
+backend/vendor/
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/storage/logs/*
+backend/bootstrap/cache/*.php
+backend/database/*.sqlite
+
+# Flutter
+flutter_app/.dart_tool/
+flutter_app/build/
+flutter_app/.flutter-plugins
+flutter_app/.flutter-plugins-dependencies
+
+# Admin
+admin_php/config.php
+
+# Dependencies and build
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+**/build/
+**/dist/
+
+# Sensitive files
+*.sql
+*.pem
+*.key
+*.p12
+*.log
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
