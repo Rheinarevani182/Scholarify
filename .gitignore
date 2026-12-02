@@ -1,0 +1,8 @@
+**/.env
+**/vendor/
+**/storage/logs/
+**/node_modules/
+**/.dart_tool/
+**/build/
+**/config.php
+**/flutter_app/android/key.properties
