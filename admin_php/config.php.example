@@ -1,0 +1,6 @@
+<?php
+// Salin menjadi config.php. API Laravel harus aktif sebelum admin PHP dijalankan.
+return [
+    'api_base' => 'http://127.0.0.1:8000/api',
+    'site_name' => 'Scholarify Admin',
+];
