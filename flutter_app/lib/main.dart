@@ -1,3 +1,5 @@
+// Keep compatibility with Flutter SDKs used by the existing project.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'core/session.dart';
@@ -13,7 +15,11 @@ Future<void> main() async {
 
 class ScholarifyApp extends StatelessWidget {
   const ScholarifyApp({super.key});
-  @override Widget build(BuildContext context)=>MaterialApp(
-    debugShowCheckedModeBanner:false,title:'Scholarify',theme:scholarTheme(),home:const HomeShell(),
-  );
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Scholarify',
+        theme: scholarTheme(),
+        home: const HomeShell(),
+      );
 }

@@ -6,3 +6,10 @@
 **/build/
 **/config.php
 **/flutter_app/android/key.properties
+**/.idea/
+**/.vscode/
+**/local.properties
+**/*.iml
+**/.flutter-plugins-dependencies
+**/.phpunit.result.cache
+**/storage/framework/admin-sessions/

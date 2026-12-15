@@ -1,17 +1,26 @@
-# scholarify
+# Scholarify Flutter
 
-A new Flutter project.
+Aplikasi pelanggan dan penyelenggara. Gunakan API Laravel pada folder `../backend`.
 
-## Getting Started
+```sh
+flutter pub get
+flutter run -d chrome --web-port=5173 --dart-define=API_BASE_URL=http://127.0.0.1:8000/api
+```
 
-This project is a starting point for a Flutter application.
+Android emulator:
 
-A few resources to get you started if this is your first Flutter project:
+```sh
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Minimal Flutter 3.35 / Dart 3.9. Untuk HP fisik, gunakan IP LAN laptop, jalankan backend pada host 0.0.0.0, dan hubungkan HP ke jaringan yang sama.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Uji dan build:
+
+```sh
+flutter analyze
+flutter test
+flutter build web --release --no-web-resources-cdn --dart-define=API_BASE_URL=http://127.0.0.1:8000/api
+```
+
+QRIS, kedua banner, dan poster program dikelola oleh admin. Mulai dari petunjuk `../MULAI_DI_SINI.txt`.

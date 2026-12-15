@@ -18,6 +18,10 @@ class ImportOfficialOpportunities extends Command
 
     public function handle(): int
     {
+        if(config('scholarify.payment_mode')==='demo'){
+            $this->error('Versi presentasi menggunakan data rekaan. Gunakan php artisan db:seed --class=PresentationSeeder.');
+            return self::FAILURE;
+        }
         foreach (['users','competitions','scholarships'] as $table) {
             if (!Schema::hasTable($table) || !Schema::hasColumn($table,'source_url')) {
                 $this->error('Skema v2 belum siap. Jalankan installer + migration aman terlebih dahulu.');

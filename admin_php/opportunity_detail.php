@@ -1,0 +1,14 @@
+<?php
+// $r and $kind are provided by index.php. Details stay collapsed in the catalog.
+$status=$r['status'];$isScholar=$kind==='scholarship';
+?>
+<div class="detail-layout"><div class="poster-preview"><?php if(!empty($r['poster_url'])):?><a href="<?=e($r['poster_url'])?>" target="_blank" rel="noopener"><img src="<?=e($r['poster_url'])?>" alt="Poster lengkap <?=e($r['title'])?>"></a><?php endif;?></div>
+<div><div class="entry-meta"><?=badge($status)?><span><?=e($r['geographic_level'])?> · <?=e($r['deadline'])?></span></div><h2><?=e($r['title'])?></h2><p class="muted"><?=e($r[$isScholar?'provider':'organizer_name'])?></p>
+<dl class="detail-facts"><div><dt>Peserta</dt><dd><?=e($r['audience'])?></dd></div><div><dt>Pelaksanaan</dt><dd><?=e($r['mode'])?></dd></div><div><dt>HTM peserta</dt><dd><?=$r['participation_fee']==='free'?'Gratis':rupiah($r['participant_fee_amount']??0)?></dd></div><div><dt><?=$isScholar?'Manfaat':'Hadiah'?></dt><dd><?=e($r[$isScholar?'benefit':'prize']??'—')?></dd></div></dl>
+<h3>Informasi untuk publik</h3><p class="full-description"><?=nl2br(e($r['description']))?></p><a class="outline link-button" target="_blank" rel="noopener noreferrer" href="<?=e($r['registration_url'])?>">Buka pendaftaran ↗</a>
+</div></div>
+<div class="private-info"><b>Informasi pengajuan</b><p>Pengunggah: <?=e($r['user']['name']??'Administrator')?> · <?=e($r['user']['email']??'')?></p><p>Pembayaran: <?=e(strtoupper($r['payment_status']))?> · Biaya publikasi <?=rupiah($r['publication_fee'])?></p><?php if(!empty($r['review_note'])):?><p class="review-note"><?=e($r['review_note'])?></p><?php endif;?></div>
+<details class="edit-drawer"><summary>Edit informasi & ganti poster</summary><?php opportunityForm($kind,$r,true);?></details>
+<div class="entry-actions">
+<?php if($status==='pending_review'):?><form method="post" action="action.php" class="reviewform"><?=csrfInput()?><input type="hidden" name="action" value="<?=$kind?>_review"><input type="hidden" name="id" value="<?=(int)$r['id']?>"><label class="sr-only" for="note-<?=$kind?>-<?=(int)$r['id']?>">Catatan peninjauan</label><input id="note-<?=$kind?>-<?=(int)$r['id']?>" name="review_note" placeholder="Alasan wajib diisi jika ditolak"><div class="review-buttons"><button class="primary" name="decision" value="approved">ACC & Terbitkan</button><button class="danger" name="decision" value="rejected" data-require-note>Tolak pengajuan</button></div></form><?php endif;?>
+<?php if(in_array($status,['approved','hidden'],true)):?><form method="post" action="action.php"><?=csrfInput()?><input type="hidden" name="action" value="<?=$kind?>_toggle"><input type="hidden" name="id" value="<?=(int)$r['id']?>"><input type="hidden" name="active" value="<?=$status==='hidden'?'1':'0'?>"><button class="outline"><?=$status==='hidden'?'Tampilkan kembali':'Sembunyikan informasi'?></button></form><?php endif;?></div>

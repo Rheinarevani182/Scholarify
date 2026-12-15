@@ -1,7 +1,8 @@
 <?php
-use App\Http\Controllers\Api\{AuthController,ProfileController,CatalogController,SubmissionController,OrganizerController,BookmarkController,PaymentController,ReportController,AdminApiController};
+use App\Http\Controllers\Api\{AuthController,ProfileController,CatalogController,SubmissionController,OrganizerController,BookmarkController,PaymentController,ReportController,AdminApiController,AppearanceController};
 use Illuminate\Support\Facades\Route;
 Route::get('/health',fn()=>response()->json(['status'=>'ok','app'=>'Scholarify','payment_mode'=>config('scholarify.payment_mode')]));
+Route::get('/appearance',[AppearanceController::class,'show']);
 Route::get('/competitions',[CatalogController::class,'competitions']);
 Route::get('/competitions/{competition}',[CatalogController::class,'competition']);
 Route::get('/scholarships',[CatalogController::class,'scholarships']);
@@ -13,6 +14,8 @@ Route::middleware('auth:sanctum')->group(function(){
  Route::put('/auth/profile',[ProfileController::class,'update']);
  Route::put('/auth/password',[ProfileController::class,'password'])->middleware('throttle:5,1');
  Route::post('/organizer/apply',[OrganizerController::class,'apply']);
+ Route::post('/organizer/competitions/{competition}/revise',[SubmissionController::class,'reviseCompetition']);
+ Route::post('/organizer/scholarships/{scholarship}/revise',[SubmissionController::class,'reviseScholarship']);
  Route::get('/organizer/submissions',[SubmissionController::class,'mine']);
  Route::get('/organizer/competitions',[SubmissionController::class,'mine']);
  Route::post('/organizer/competitions',[SubmissionController::class,'storeCompetition']);
@@ -21,9 +24,15 @@ Route::middleware('auth:sanctum')->group(function(){
  Route::post('/organizer/competitions/{competition}/demo-pay',[PaymentController::class,'confirmCompetition'])->middleware('throttle:5,1');
  Route::post('/organizer/scholarships/{scholarship}/checkout',[PaymentController::class,'checkoutScholarship']);
  Route::post('/organizer/scholarships/{scholarship}/demo-pay',[PaymentController::class,'confirmScholarship'])->middleware('throttle:5,1');
+ Route::post('/organizer/competitions/{competition}/confirm-payment',[PaymentController::class,'confirmCompetition'])->middleware('throttle:15,1');
+ Route::post('/organizer/scholarships/{scholarship}/confirm-payment',[PaymentController::class,'confirmScholarship'])->middleware('throttle:15,1');
+ Route::get('/reports/mine',[ReportController::class,'mine']);
  Route::get('/bookmarks',[BookmarkController::class,'index']);Route::get('/bookmarks/status',[BookmarkController::class,'status']);
  Route::post('/bookmarks/toggle',[BookmarkController::class,'toggle']);Route::post('/reports',[ReportController::class,'store']);
  Route::prefix('admin')->group(function(){
+  Route::get('/appearance',[AppearanceController::class,'show']);
+  Route::post('/appearance',[AppearanceController::class,'update']);
+  Route::post('/reports/{report}/review',[AdminApiController::class,'reviewReport']);
   Route::get('/overview',[AdminApiController::class,'overview']);
   Route::get('/users',[AdminApiController::class,'users']);
   Route::get('/organizers',[AdminApiController::class,'organizers']);

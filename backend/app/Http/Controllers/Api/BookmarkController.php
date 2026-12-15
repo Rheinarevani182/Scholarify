@@ -14,7 +14,7 @@ class BookmarkController extends Controller
         $result=$items->map(function($item) {
             $obj=$item->item_type==='competition'
                 ? Competition::where('id',$item->item_id)->where('status','approved')->first()
-                : Scholarship::where('id',$item->item_id)->where('published',true)->first();
+                : Scholarship::where('id',$item->item_id)->where('published',true)->where('status','approved')->first();
             return $obj ? ['type'=>$item->item_type,'data'=>$obj] : null;
         })->filter()->values();
         return response()->json(['data'=>$result]);
@@ -30,7 +30,7 @@ class BookmarkController extends Controller
     {
         $input=$request->validate(['item_type'=>'required|in:competition,scholarship','item_id'=>'required|integer|min:1']);
         $model=$input['item_type']==='competition' ? Competition::find($input['item_id']) : Scholarship::find($input['item_id']);
-        abort_unless($model && ($input['item_type']==='competition' ? $model->status==='approved' : $model->published),404);
+        abort_unless($model && ($input['item_type']==='competition' ? $model->status==='approved' : ($model->published&&$model->status==='approved')),404);
         $key=['user_id'=>$request->user()->id,'item_type'=>$input['item_type'],'item_id'=>$input['item_id']];
         $deleted=DB::table('bookmarks')->where($key)->delete();
         if (!$deleted) DB::table('bookmarks')->insert($key+['created_at'=>now(),'updated_at'=>now()]);

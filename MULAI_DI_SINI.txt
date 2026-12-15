@@ -1,0 +1,48 @@
+SCHOLARIFY UAS — REVISI 14 DESEMBER 2026
+=======================================
+Struktur utama tetap backend/, flutter_app/, admin_php/, database/.
+Database versi ini: scholarify_db2. Database lama tidak perlu dihapus.
+
+1. Ekstrak folder Scholarify dari ZIP ke C:\laragon\www\Scholarify_Revisi.
+   Gunakan folder terpisah agar salinan lama tetap ada.
+2. Nyalakan MySQL di Laragon. Buka folder baru di VS Code.
+3. Jika backend/.env belum ada, salin backend/.env.example menjadi backend/.env.
+   Atur DB_DATABASE=scholarify_db2. Default akun MySQL: root, password kosong.
+   Jika MySQL kamu memakai akun/password lain, sesuaikan DB_USERNAME/DB_PASSWORD.
+4. Jalankan 01_SIAPKAN_SCHOLARIFY.bat melalui terminal Laragon.
+   Script membuat database baru, migration, dan data presentasi tanpa reset database.
+5. Jalankan 03_SIAPKAN_FLUTTER.bat, lalu 02_JALANKAN_SCHOLARIFY.bat.
+6. Web admin: http://127.0.0.1:8081/login.php
+   Aplikasi: http://localhost:5173
+7. Masuk sebagai admin -> Tampilan & QRIS -> unggah gambar QRIS kamu -> Simpan.
+   File QRIS asli tidak ada di lampiran. Pembayaran di aplikasi aktif setelah QRIS diatur.
+   Banner lomba dan beasiswa dapat diganti di menu yang sama.
+   Poster lomba/beasiswa dapat diganti di Detail -> Edit informasi & ganti poster.
+
+AKUN PRESENTASI
+Admin         : admin@scholarify.test
+Penyelenggara : penyelenggara@scholarify.test
+Pengguna      : pengguna@scholarify.test
+Password semua akun di atas: Scholarify2026!
+
+PILIHAN IMPORT PHPMYADMIN
+Jika lebih nyaman, import database/scholarify_db2.sql ke MySQL/phpMyAdmin.
+SQL ini untuk database scholarify_db2 yang baru/kosong dan sudah berisi akun/data.
+Setelah import: atur .env lalu jalankan php artisan key:generate dan config:clear.
+Tidak perlu import SQL jika setup otomatis pada langkah 4 sudah berhasil.
+Jangan import file schema lama untuk pemasangan versi ini.
+
+ANDROID EMULATOR
+cd flutter_app
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api
+Untuk HP fisik: jalankan API --host=0.0.0.0 dan gunakan IP LAN laptop pada API_BASE_URL.
+
+CATATAN UNTUK PRESENTASI
+Seluruh katalog bawaan adalah rekaan. Tidak ada label dummy pada interface.
+Formulir pendaftaran lokal tersedia untuk semua program bawaan. Bukan Google Forms
+sungguhan; formulir menampilkan konfirmasi tanpa mengirim ke lembaga luar.
+Pembayaran adalah simulator internal. Tombol Sudah Membayar mengonfirmasi alur,
+bukan mendeteksi transfer bank. Tidak ada gateway/penagihan uang yang dihubungkan.
+Gunakan data rekaan saat mengisi formulir. Jangan melakukan transfer sungguhan.
+Status PAID adalah status simulasi tersimpan untuk kebutuhan presentasi ini.
+Detail revisi dan hasil uji ada di FITUR_DAN_REVISI.md dan HASIL_PENGUJIAN.md.

@@ -1,2 +1,12 @@
 *
 !.gitignore
+!branding/
+!posters/
+branding/*
+posters/*
+!branding/banner-lomba.png
+!branding/banner-beasiswa.png
+!posters/poster-inovasi.png
+!posters/poster-desain.png
+!posters/poster-cakrawala.png
+!posters/poster-global.png

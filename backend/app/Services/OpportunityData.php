@@ -13,7 +13,8 @@ class OpportunityData {
    'participation_fee'=>'required|in:free,paid',
    'participant_fee_amount'=>'required_if:participation_fee,paid|nullable|integer|min:1|max:100000000',
    'description'=>'required|string|min:25|max:8000',
-   'registration_url'=>'required|url:http,https|max:2048',
+   'registration_url'=>'required_unless:registration_mode,internal|nullable|url:http,https|max:2048',
+   'registration_mode'=>'nullable|in:internal,external',
    'deadline'=>'required|date|after_or_equal:today',
    'poster'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:3072',
    'poster_external_url'=>'nullable|url:http,https|max:2048',
@@ -28,6 +29,8 @@ class OpportunityData {
   ];
   $validated=$r->validate($base+$extra);
   unset($validated['poster']);
+  $validated['registration_mode']=$validated['registration_mode']??'external';
+  if($validated['registration_mode']==='internal')$validated['registration_url']='https://example.invalid/registration';
   $validated['participant_fee_amount']=$validated['participation_fee']==='paid' ? (int)$validated['participant_fee_amount'] : null;
   if($r->hasFile('poster'))$validated['poster_path']=$r->file('poster')->store('posters','public');
   return $validated;
